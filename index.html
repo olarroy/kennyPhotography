@@ -1,17 +1,13 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KENNY PHOTOGRAPHY — Estudio Fotográfico</title>
 
   <!-- Tipografías editoriales de Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -803,7 +799,7 @@
     }
   </style>
 </head>
-<body>
+<body class="">
   <!-- ========================================================================
        CABECERA Y FILTROS DE CATEGORÍA (NIVEL 1)
        ======================================================================== -->
@@ -826,7 +822,7 @@
     <section class="portfolio-view" id="portfolioView">
       <div class="portfolio-summary">
         <h1 class="summary-title" id="summaryTitle">Todas las Galerías</h1>
-        <span class="summary-count" id="summaryCount"></span>
+        <span class="summary-count" id="summaryCount">10 galerías</span>
       </div>
 
       <div class="galleries-grid" id="galleriesGrid"></div>
@@ -838,13 +834,13 @@
         <button type="button" class="btn-back" id="btnBackToPortfolio">
           <span aria-hidden="true">←</span> Volver al portafolio
         </button>
-        <span class="summary-count" id="galleryTopCategory"></span>
+        <span class="summary-count" id="galleryTopCategory">Lifestyle</span>
       </div>
 
       <div class="gallery-view-header">
-        <p class="gallery-view-cat" id="galleryViewCategory"></p>
-        <h2 class="gallery-view-title" id="galleryViewTitle"></h2>
-        <p class="gallery-view-count" id="galleryViewCount"></p>
+        <p class="gallery-view-cat" id="galleryViewCategory">Lifestyle</p>
+        <h2 class="gallery-view-title" id="galleryViewTitle">Muñeco de nieve</h2>
+        <p class="gallery-view-count" id="galleryViewCount">4 fotografías</p>
       </div>
 
       <div class="photos-grid" id="galleryPhotosGrid"></div>
@@ -871,7 +867,7 @@
 
     <div class="lightbox-stage" id="lightboxStage">
       <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Fotografía anterior">‹</button>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <img class="lightbox-img" id="lightboxImg" src="" alt="">
       <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Fotografía siguiente">›</button>
     </div>
 
@@ -894,9 +890,7 @@
           <p>Asigna cada una de tus 54 imágenes locales a su galería y descarga el archivo index.html definitivo.</p>
         </div>
         <div class="organizer-controls">
-          <select id="orgFilterSelect" class="organizer-filter-select" aria-label="Filtrar fotos en el organizador">
-            <option value="ALL">Ver las 54 fotos</option>
-          </select>
+          <select id="orgFilterSelect" class="organizer-filter-select" aria-label="Filtrar fotos en el organizador"><option value="ALL">Ver las 54 fotos</option><option value="prenatal-duende">Prenatal — Duendecillo</option><option value="alta-costura-alien">Alta costura — Ailen Calva</option><option value="alta-costura-tigre">Alta costura — Tigre</option><option value="glamour-cucaracha">Glamour — Zar Dimitri</option><option value="glamour-gato-negro">Glamour — Zyro</option><option value="lifestyle-rana">Lifestyle — Mia Kroakifa</option><option value="lifestyle-muneco-nieve">Lifestyle — Muñeco de nieve</option><option value="editorial-perro">Editorial — Shao</option><option value="editorial-kero">Editorial — Kero</option><option value="otros-sesiones">Otros — Pulpita</option><option value="HIDDEN">Ocultas / No mostrar</option></select>
           <button type="button" class="btn-secondary" id="closeOrganizerBtn">Cerrar</button>
         </div>
       </div>
@@ -906,7 +900,7 @@
       </div>
 
       <div class="organizer-footer">
-        <span class="org-status" id="orgStatusText">54 fotografías cargadas</span>
+        <span class="org-status" id="orgStatusText">Mostrando 54 de 54 fotografías</span>
         <div class="org-actions">
           <button type="button" class="btn-secondary" id="saveDraftBtn">Guardar borrador</button>
           <button type="button" class="btn-secondary" id="applyPreviewBtn">Aplicar vista previa</button>
@@ -937,60 +931,13 @@
       "title": "Duendecillo",
       "cover": null,
       "photos": [
-        "fotos/1000185754.jpg",
-        "fotos/1000185755.jpg",
-        "fotos/1000185756.jpg",
-        "fotos/1000185757.jpg",
-        "fotos/1000185758.jpg",
-        "fotos/1000185759.jpg"
-      ]
-    },
-    {
-      "id": "alta-costura-alien",
-      "category": "Alta costura",
-      "title": "Ailen Calva",
-      "cover": null,
-      "photos": [
-        "fotos/1000185760.jpg",
-        "fotos/1000185761.jpg",
-        "fotos/1000185762.jpg",
-        "fotos/1000185763.jpg",
-        "fotos/1000185764.jpg",
-        "fotos/1000185765.jpg"
-      ]
-    },
-    {
-      "id": "alta-costura-tigre",
-      "category": "Alta costura",
-      "title": "Tigre",
-      "cover": null,
-      "photos": [
-        "fotos/1000185766.jpg",
-        "fotos/1000185767.jpg",
-        "fotos/1000185768.jpg",
         "fotos/1000185769.jpg",
-        "fotos/1000185770.jpg"
-      ]
-    },
-    {
-      "id": "glamour-cucaracha",
-      "category": "Glamour",
-      "title": "Zar Dimitri",
-      "cover": null,
-      "photos": [
+        "fotos/1000185770.jpg",
         "fotos/1000185771.jpg",
         "fotos/1000185772.jpg",
         "fotos/1000185773.jpg",
         "fotos/1000185774.jpg",
-        "fotos/1000185775.jpg"
-      ]
-    },
-    {
-      "id": "glamour-gato-negro",
-      "category": "Glamour",
-      "title": "Zyro",
-      "cover": null,
-      "photos": [
+        "fotos/1000185775.jpg",
         "fotos/1000185776.jpg",
         "fotos/1000185777.jpg",
         "fotos/1000185778.jpg",
@@ -1000,24 +947,28 @@
       ]
     },
     {
-      "id": "lifestyle-rana",
-      "category": "Lifestyle",
-      "title": "Mia Kroakifa",
+      "id": "alta-costura-alien",
+      "category": "Alta costura",
+      "title": "Ailen Calva",
+      "cover": null,
+      "photos": [
+        "fotos/1000185765.jpg",
+        "fotos/1000185766.jpg",
+        "fotos/1000185767.jpg",
+        "fotos/1000185768.jpg"
+      ]
+    },
+    {
+      "id": "alta-costura-tigre",
+      "category": "Alta costura",
+      "title": "Tigre",
       "cover": null,
       "photos": [
         "fotos/1000185782.jpg",
         "fotos/1000185783.jpg",
         "fotos/1000185784.jpg",
         "fotos/1000185785.jpg",
-        "fotos/1000185786.jpg"
-      ]
-    },
-    {
-      "id": "lifestyle-muneco-nieve",
-      "category": "Lifestyle",
-      "title": "Muñeco de nieve",
-      "cover": null,
-      "photos": [
+        "fotos/1000185786.jpg",
         "fotos/1000185787.jpg",
         "fotos/1000185788.jpg",
         "fotos/1000185789.jpg",
@@ -1026,35 +977,58 @@
       ]
     },
     {
-      "id": "editorial-perro",
-      "category": "Editorial",
-      "title": "Shao",
+      "id": "glamour-cucaracha",
+      "category": "Glamour",
+      "title": "Zar Dimitri",
       "cover": null,
       "photos": [
-        "fotos/1000185792.jpg",
-        "fotos/1000185793.jpg",
-        "fotos/1000185794.jpg",
-        "fotos/1000185795.jpg",
-        "fotos/1000185796.jpg"
+        "fotos/1000185754.jpg",
+        "fotos/1000185756.jpg",
+        "fotos/1000185757.jpg",
+        "fotos/1000185758.jpg"
       ]
     },
     {
-      "id": "editorial-kero",
-      "category": "Editorial",
-      "title": "Kero",
+      "id": "glamour-gato-negro",
+      "category": "Glamour",
+      "title": "Zyro",
       "cover": null,
       "photos": [
-        "fotos/1000185797.jpg",
-        "fotos/1000185798.jpg",
+        "fotos/1000185759.jpg",
+        "fotos/1000185760.jpg",
+        "fotos/1000185761.jpg",
+        "fotos/1000185762.jpg",
+        "fotos/1000185763.jpg",
+        "fotos/1000185764.jpg"
+      ]
+    },
+    {
+      "id": "lifestyle-rana",
+      "category": "Lifestyle",
+      "title": "Mia Kroakifa",
+      "cover": null,
+      "photos": [
         "fotos/1000185799.jpg",
         "fotos/1000185800.jpg",
         "fotos/1000185801.jpg"
       ]
     },
     {
-      "id": "otros-sesiones",
-      "category": "Otros",
-      "title": "Pulpita",
+      "id": "lifestyle-muneco-nieve",
+      "category": "Lifestyle",
+      "title": "Muñeco de nieve",
+      "cover": null,
+      "photos": [
+        "fotos/1000185795.jpg",
+        "fotos/1000185796.jpg",
+        "fotos/1000185797.jpg",
+        "fotos/1000185798.jpg"
+      ]
+    },
+    {
+      "id": "editorial-perro",
+      "category": "Editorial",
+      "title": "Shao",
       "cover": null,
       "photos": [
         "fotos/1000185802.jpg",
@@ -1063,6 +1037,26 @@
         "fotos/1000185805.jpg",
         "fotos/1000185806.jpg",
         "fotos/1000185807.jpg"
+      ]
+    },
+    {
+      "id": "editorial-kero",
+      "category": "Editorial",
+      "title": "Kero",
+      "cover": null,
+      "photos": [
+        "fotos/1000185755.jpg"
+      ]
+    },
+    {
+      "id": "otros-sesiones",
+      "category": "Otros",
+      "title": "Pulpita",
+      "cover": null,
+      "photos": [
+        "fotos/1000185792.jpg",
+        "fotos/1000185793.jpg",
+        "fotos/1000185794.jpg"
       ]
     }
   ]
@@ -1077,7 +1071,7 @@
       'use strict';
 
       // Bandera de publicación: al descargar el index.html definitivo cambia a true
-      const IS_PUBLISHED = false;
+      const IS_PUBLISHED = true;
       const DRAFT_STORAGE_KEY = 'kenny_photography_draft_v1';
 
       // Lista maestra de las 54 fotografías consecutivas
@@ -1626,5 +1620,5 @@
       renderGalleries();
     })();
   </script>
-</body>
-</html>
+
+</body></html>
