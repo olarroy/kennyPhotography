@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KENNY PHOTOGRAPHY — Estudio Fotográfico</title>
+
+  <!-- Tipografías editoriales de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO Y RESET EDITORIAL
+       ========================================================================== */
+    :root {
+      --bg-primary: #F8F7F4;       /* Blanco piedra */
+      --bg-secondary: #F0EEE9;     /* Superficie cálida sutil */
+      --bg-surface: #FFFFFF;
+      --text-primary: #181818;     /* Carbón */
+      --text-secondary: #7A7670;   /* Gris cálido */
+      --border-subtle: #E5E2DC;    /* Líneas sutiles */
+      --overlay-dark: rgba(14, 14, 13, 0.96);
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      --max-width: 1280px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-primary);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.no-scroll {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       2. CABECERA Y BARRA DE FILTROS (NIVEL 1)
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(248, 247, 244, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      padding: 28px 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* Barra de filtros por categoría */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      background-color: transparent;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    /* ==========================================================================
+       3. CUADRÍCULA EDITORIAL DE GALERÍAS (NIVEL 1)
+       ========================================================================== */
+    main {
+      flex: 1;
+      padding: 48px 0 88px;
+    }
+
+    .portfolio-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 32px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .summary-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+    }
+
+    .summary-count {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .galleries-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 28px;
+    }
+
+    .gallery-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      animation: fadeUp 0.45s ease both;
+      outline: none;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .gallery-cover {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .gallery-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-card:hover .gallery-cover img,
+    .gallery-card:focus-visible .gallery-cover img {
+      transform: scale(1.035);
+    }
+
+    .gallery-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 6px 12px;
+      background-color: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--text-primary);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .gallery-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text-primary);
+      transition: color var(--transition);
+    }
+
+    .gallery-card:hover .gallery-title {
+      color: var(--text-secondary);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--text-secondary);
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    /* ==========================================================================
+       4. VISTA DETALLADA DE GALERÍA (NIVEL 2)
+       ========================================================================== */
+    .gallery-view {
+      display: none;
+    }
+
+    .gallery-view.active {
+      display: block;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .portfolio-view.hidden {
+      display: none;
+    }
+
+    .gallery-view-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 36px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      transition: all var(--transition);
+    }
+
+    .btn-back:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+
+    .gallery-view-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .gallery-view-cat {
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .gallery-view-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 10px;
+    }
+
+    .gallery-view-count {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    /* Cuadrícula editorial tipo masonry */
+    .photos-grid {
+      columns: 3 280px;
+      column-gap: 24px;
+    }
+
+    .photo-item {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      cursor: zoom-in;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .photo-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(24, 24, 24, 0.08);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.02);
+    }
+
+    /* ==========================================================================
+       5. VISOR LIGHTBOX A PANTALLA COMPLETA (NIVEL 3)
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background-color: var(--overlay-dark);
+      color: #F8F7F4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      color: rgba(248, 247, 244, 0.78);
+    }
+
+    .lightbox-close {
+      font-size: 1.7rem;
+      line-height: 1;
+      padding: 8px 14px;
+      color: #F8F7F4;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox-close:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 72px;
+      min-height: 0;
+    }
+
+    .lightbox-img {
+      max-height: 80vh;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      user-select: none;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #F8F7F4;
+      font-size: 1.5rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox-nav:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .lightbox-prev { left: 18px; }
+    .lightbox-next { right: 18px; }
+
+    .lightbox-bottom {
+      text-align: center;
+      padding: 14px 24px 24px;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(248, 247, 244, 0.65);
+    }
+
+    /* ==========================================================================
+       6. PIE DE PÁGINA
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       7. MODO ORGANIZADOR (SOLO LOCAL O ?organizar=1)
+       ========================================================================== */
+    .organizer-bar {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 250;
+      background-color: #181818;
+      color: #F8F7F4;
+      padding: 10px 16px 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      align-items: center;
+      gap: 16px;
+      max-width: calc(100% - 32px);
+    }
+
+    .organizer-bar.visible {
+      display: flex;
+    }
+
+    .organizer-bar-text {
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: rgba(248, 247, 244, 0.85);
+    }
+
+    .btn-organizer-open {
+      padding: 8px 16px;
+      background-color: #F8F7F4;
+      color: #181818;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-organizer-open:hover {
+      opacity: 0.88;
+    }
+
+    /* Modal del Organizador */
+    .organizer-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background-color: rgba(24, 24, 24, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .organizer-modal.open {
+      display: flex;
+    }
+
+    .organizer-panel {
+      background-color: var(--bg-primary);
+      width: 100%;
+      max-width: 1180px;
+      max-height: 90vh;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    .organizer-header {
+      padding: 20px 24px;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .organizer-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 500;
+    }
+
+    .organizer-header p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .organizer-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .organizer-filter-select {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-primary);
+    }
+
+    .organizer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .organizer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 18px;
+    }
+
+    .org-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .org-thumb {
+      aspect-ratio: 4 / 3;
+      background-color: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .org-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .org-info {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .org-filename {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .org-select {
+      width: 100%;
+      padding: 7px 8px;
+      font-size: 0.76rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-primary);
+    }
+
+    .btn-cover-toggle {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-primary);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .btn-cover-toggle:hover:not(:disabled) {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+    }
+
+    .btn-cover-toggle.is-cover {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg-primary);
+    }
+
+    .btn-cover-toggle:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .organizer-footer {
+      padding: 16px 24px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .org-status {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .org-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE (TABLET Y MÓVIL)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .galleries-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 20px 0 16px;
+      }
+
+      .galleries-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .lightbox-stage {
+        padding: 0 12px;
+      }
+
+      .lightbox-nav {
+        width: 40px;
+        height: 40px;
+        background-color: rgba(0, 0, 0, 0.45);
+      }
+
+      .organizer-bar {
+        flex-direction: column;
+        border-radius: var(--radius-md);
+        text-align: center;
+        padding: 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ========================================================================
+       CABECERA Y FILTROS DE CATEGORÍA (NIVEL 1)
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Volver al inicio del portafolio">
+        <span class="brand-name">KENNY PHOTOGRAPHY</span>
+        <span class="brand-subtitle">Estudio Fotográfico · Portafolio</span>
+      </div>
+
+      <nav class="filter-bar" id="filterBar" aria-label="Categorías del portafolio"></nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL
+       ======================================================================== -->
+  <main class="container">
+    <!-- NIVEL 1: CUADRÍCULA DE GALERÍAS -->
+    <section class="portfolio-view" id="portfolioView">
+      <div class="portfolio-summary">
+        <h1 class="summary-title" id="summaryTitle">Todas las Galerías</h1>
+        <span class="summary-count" id="summaryCount"></span>
+      </div>
+
+      <div class="galleries-grid" id="galleriesGrid"></div>
+    </section>
+
+    <!-- NIVEL 2: VISTA COMPLETA DE UNA GALERÍA -->
+    <section class="gallery-view" id="galleryView" aria-live="polite">
+      <div class="gallery-view-topbar">
+        <button type="button" class="btn-back" id="btnBackToPortfolio">
+          <span aria-hidden="true">←</span> Volver al portafolio
+        </button>
+        <span class="summary-count" id="galleryTopCategory"></span>
+      </div>
+
+      <div class="gallery-view-header">
+        <p class="gallery-view-cat" id="galleryViewCategory"></p>
+        <h2 class="gallery-view-title" id="galleryViewTitle"></h2>
+        <p class="gallery-view-count" id="galleryViewCount"></p>
+      </div>
+
+      <div class="photos-grid" id="galleryPhotosGrid"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       PIE DE PÁGINA
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      © 2026 KENNY PHOTOGRAPHY · Todos los derechos reservados
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       NIVEL 3: VISOR LIGHTBOX A PANTALLA COMPLETA
+       ======================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografía">
+    <div class="lightbox-top">
+      <span id="lightboxCounter">1 / 1</span>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor">×</button>
+    </div>
+
+    <div class="lightbox-stage" id="lightboxStage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Fotografía anterior">‹</button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Fotografía siguiente">›</button>
+    </div>
+
+    <div class="lightbox-bottom" id="lightboxCaption"></div>
+  </div>
+
+  <!-- ========================================================================
+       MODO ORGANIZADOR (SOLO VISIBLE EN LOCAL O CON ?organizar=1)
+       ======================================================================== -->
+  <div class="organizer-bar" id="organizerBar">
+    <span class="organizer-bar-text">Modo local detectado · Clasifica tus 54 fotos visualmente</span>
+    <button type="button" class="btn-organizer-open" id="openOrganizerBtn">Organizar mis 54 fotos</button>
+  </div>
+
+  <div class="organizer-modal" id="organizerModal" role="dialog" aria-modal="true" aria-labelledby="orgModalTitle">
+    <div class="organizer-panel">
+      <div class="organizer-header">
+        <div>
+          <h2 id="orgModalTitle">Organizador de Fotografías — Kenny Photography</h2>
+          <p>Asigna cada una de tus 54 imágenes locales a su galería y descarga el archivo index.html definitivo.</p>
+        </div>
+        <div class="organizer-controls">
+          <select id="orgFilterSelect" class="organizer-filter-select" aria-label="Filtrar fotos en el organizador">
+            <option value="ALL">Ver las 54 fotos</option>
+          </select>
+          <button type="button" class="btn-secondary" id="closeOrganizerBtn">Cerrar</button>
+        </div>
+      </div>
+
+      <div class="organizer-body">
+        <div class="organizer-grid" id="organizerGrid"></div>
+      </div>
+
+      <div class="organizer-footer">
+        <span class="org-status" id="orgStatusText">54 fotografías cargadas</span>
+        <div class="org-actions">
+          <button type="button" class="btn-secondary" id="saveDraftBtn">Guardar borrador</button>
+          <button type="button" class="btn-secondary" id="applyPreviewBtn">Aplicar vista previa</button>
+          <button type="button" class="btn-primary" id="downloadHtmlBtn">Descargar index.html definitivo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DATOS DEL PORTAFOLIO (JSON EDITABLE Y EXPORTABLE)
+       ======================================================================== -->
+  <script id="portfolio-data" type="application/json">
+{
+  "categories": [
+    "Todas",
+    "Prenatal",
+    "Alta costura",
+    "Glamour",
+    "Lifestyle",
+    "Editorial",
+    "Otros"
+  ],
+  "galleries": [
+    {
+      "id": "prenatal-duende",
+      "category": "Prenatal",
+      "title": "Duendecillo",
+      "cover": null,
+      "photos": [
+        "fotos/1000185754.jpg",
+        "fotos/1000185755.jpg",
+        "fotos/1000185756.jpg",
+        "fotos/1000185757.jpg",
+        "fotos/1000185758.jpg",
+        "fotos/1000185759.jpg"
+      ]
+    },
+    {
+      "id": "alta-costura-alien",
+      "category": "Alta costura",
+      "title": "Ailen Calva",
+      "cover": null,
+      "photos": [
+        "fotos/1000185760.jpg",
+        "fotos/1000185761.jpg",
+        "fotos/1000185762.jpg",
+        "fotos/1000185763.jpg",
+        "fotos/1000185764.jpg",
+        "fotos/1000185765.jpg"
+      ]
+    },
+    {
+      "id": "alta-costura-tigre",
+      "category": "Alta costura",
+      "title": "Tigre",
+      "cover": null,
+      "photos": [
+        "fotos/1000185766.jpg",
+        "fotos/1000185767.jpg",
+        "fotos/1000185768.jpg",
+        "fotos/1000185769.jpg",
+        "fotos/1000185770.jpg"
+      ]
+    },
+    {
+      "id": "glamour-cucaracha",
+      "category": "Glamour",
+      "title": "Zar Dimitri",
+      "cover": null,
+      "photos": [
+        "fotos/1000185771.jpg",
+        "fotos/1000185772.jpg",
+        "fotos/1000185773.jpg",
+        "fotos/1000185774.jpg",
+        "fotos/1000185775.jpg"
+      ]
+    },
+    {
+      "id": "glamour-gato-negro",
+      "category": "Glamour",
+      "title": "Zyro",
+      "cover": null,
+      "photos": [
+        "fotos/1000185776.jpg",
+        "fotos/1000185777.jpg",
+        "fotos/1000185778.jpg",
+        "fotos/1000185779.jpg",
+        "fotos/1000185780.jpg",
+        "fotos/1000185781.jpg"
+      ]
+    },
+    {
+      "id": "lifestyle-rana",
+      "category": "Lifestyle",
+      "title": "Mia Kroakifa",
+      "cover": null,
+      "photos": [
+        "fotos/1000185782.jpg",
+        "fotos/1000185783.jpg",
+        "fotos/1000185784.jpg",
+        "fotos/1000185785.jpg",
+        "fotos/1000185786.jpg"
+      ]
+    },
+    {
+      "id": "lifestyle-muneco-nieve",
+      "category": "Lifestyle",
+      "title": "Muñeco de nieve",
+      "cover": null,
+      "photos": [
+        "fotos/1000185787.jpg",
+        "fotos/1000185788.jpg",
+        "fotos/1000185789.jpg",
+        "fotos/1000185790.jpg",
+        "fotos/1000185791.jpg"
+      ]
+    },
+    {
+      "id": "editorial-perro",
+      "category": "Editorial",
+      "title": "Shao",
+      "cover": null,
+      "photos": [
+        "fotos/1000185792.jpg",
+        "fotos/1000185793.jpg",
+        "fotos/1000185794.jpg",
+        "fotos/1000185795.jpg",
+        "fotos/1000185796.jpg"
+      ]
+    },
+    {
+      "id": "editorial-kero",
+      "category": "Editorial",
+      "title": "Kero",
+      "cover": null,
+      "photos": [
+        "fotos/1000185797.jpg",
+        "fotos/1000185798.jpg",
+        "fotos/1000185799.jpg",
+        "fotos/1000185800.jpg",
+        "fotos/1000185801.jpg"
+      ]
+    },
+    {
+      "id": "otros-sesiones",
+      "category": "Otros",
+      "title": "Pulpita",
+      "cover": null,
+      "photos": [
+        "fotos/1000185802.jpg",
+        "fotos/1000185803.jpg",
+        "fotos/1000185804.jpg",
+        "fotos/1000185805.jpg",
+        "fotos/1000185806.jpg",
+        "fotos/1000185807.jpg"
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- ========================================================================
+       LÓGICA DE LA APLICACIÓN Y MODO ORGANIZADOR
+       ======================================================================== -->
+  <script id="app-script">
+    (function () {
+      'use strict';
+
+      // Bandera de publicación: al descargar el index.html definitivo cambia a true
+      const IS_PUBLISHED = false;
+      const DRAFT_STORAGE_KEY = 'kenny_photography_draft_v1';
+
+      // Lista maestra de las 54 fotografías consecutivas
+      const ALL_54_PHOTOS = [];
+      for (let num = 1000185754; num <= 1000185807; num++) {
+        ALL_54_PHOTOS.push(`fotos/${num}.jpg`);
+      }
+
+      // Cargar datos desde el bloque JSON integrado (o borrador guardado en local)
+      const dataScriptEl = document.getElementById('portfolio-data');
+      let portfolioData = JSON.parse(dataScriptEl.textContent);
+
+      if (!IS_PUBLISHED) {
+        try {
+          const savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
+          if (savedDraft) {
+            const parsedDraft = JSON.parse(savedDraft);
+            if (parsedDraft && Array.isArray(parsedDraft.galleries)) {
+              portfolioData = parsedDraft;
+            }
+          }
+        } catch (err) {
+          // Si localStorage no está disponible, se usan los datos por defecto
+        }
+      }
+
+      // Estado de navegación
+      let activeCategory = 'Todas';
+      let currentGallery = null;
+      let currentPhotoIndex = 0;
+
+      // Referencias DOM principales
+      const brandHome = document.getElementById('brandHome');
+      const filterBar = document.getElementById('filterBar');
+      const portfolioView = document.getElementById('portfolioView');
+      const summaryTitle = document.getElementById('summaryTitle');
+      const summaryCount = document.getElementById('summaryCount');
+      const galleriesGrid = document.getElementById('galleriesGrid');
+
+      const galleryView = document.getElementById('galleryView');
+      const btnBackToPortfolio = document.getElementById('btnBackToPortfolio');
+      const galleryTopCategory = document.getElementById('galleryTopCategory');
+      const galleryViewCategory = document.getElementById('galleryViewCategory');
+      const galleryViewTitle = document.getElementById('galleryViewTitle');
+      const galleryViewCount = document.getElementById('galleryViewCount');
+      const galleryPhotosGrid = document.getElementById('galleryPhotosGrid');
+
+      // Referencias DOM Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+      const lightboxStage = document.getElementById('lightboxStage');
+
+      // Referencias DOM Modo Organizador
+      const organizerBar = document.getElementById('organizerBar');
+      const openOrganizerBtn = document.getElementById('openOrganizerBtn');
+      const organizerModal = document.getElementById('organizerModal');
+      const closeOrganizerBtn = document.getElementById('closeOrganizerBtn');
+      const orgFilterSelect = document.getElementById('orgFilterSelect');
+      const organizerGrid = document.getElementById('organizerGrid');
+      const orgStatusText = document.getElementById('orgStatusText');
+      const saveDraftBtn = document.getElementById('saveDraftBtn');
+      const applyPreviewBtn = document.getElementById('applyPreviewBtn');
+      const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+
+      /**
+       * Genera un SVG minimalista en tono piedra cuando la imagen local no está disponible.
+       */
+      function createFallbackSvg(filePath) {
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+            <rect width="800" height="1000" fill="#F0EEE9"/>
+            <rect x="28" y="28" width="744" height="944" fill="none" stroke="#E5E2DC" stroke-width="2"/>
+            <text x="400" y="470" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#181818">${filePath}</text>
+            <text x="400" y="515" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#7A7670">Coloca la carpeta fotos/ junto a este index.html</text>
+          </svg>
+        `.trim();
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      /**
+       * Asigna el manejador onerror elegante a una etiqueta <img>.
+       */
+      function attachImageFallback(imgEl, filePath) {
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = createFallbackSvg(filePath);
+        };
+      }
+
+      /* ======================================================================
+         NIVEL 1: FILTROS Y CUADRÍCULA DE GALERÍAS
+         ====================================================================== */
+      function renderFilters() {
+        filterBar.innerHTML = '';
+        portfolioData.categories.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-btn' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            showPortfolioView();
+            renderFilters();
+            renderGalleries();
+          });
+          filterBar.appendChild(btn);
+        });
+      }
+
+      function renderGalleries() {
+        const filtered =
+          activeCategory === 'Todas'
+            ? portfolioData.galleries
+            : portfolioData.galleries.filter((g) => g.category === activeCategory);
+
+        summaryTitle.textContent =
+          activeCategory === 'Todas' ? 'Todas las Galerías' : activeCategory;
+        summaryCount.textContent =
+          filtered.length === 1 ? '1 galería' : `${filtered.length} galerías`;
+
+        galleriesGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          galleriesGrid.innerHTML =
+            '<div class="empty-state">No hay galerías disponibles en esta categoría.</div>';
+          return;
+        }
+
+        filtered.forEach((gallery, index) => {
+          const card = document.createElement('article');
+          card.className = 'gallery-card';
+          card.style.animationDelay = `${index * 0.05}s`;
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `Abrir galería ${gallery.title}`);
+
+          const coverPath =
+            (gallery.cover && gallery.photos.includes(gallery.cover) ? gallery.cover : gallery.photos[0]) ||
+            'fotos/1000185754.jpg';
+          const photoLabel =
+            gallery.photos.length === 1 ? '1 foto' : `${gallery.photos.length} fotos`;
+
+          card.innerHTML = `
+            <div class="gallery-cover">
+              <img src="${coverPath}" alt="${gallery.category} — ${gallery.title}" loading="lazy" />
+              <span class="gallery-badge">${photoLabel}</span>
+            </div>
+            <div class="gallery-meta">
+              <span>${gallery.category}</span>
+            </div>
+            <h2 class="gallery-title">${gallery.title}</h2>
+          `;
+
+          const imgEl = card.querySelector('img');
+          attachImageFallback(imgEl, coverPath);
+
+          card.addEventListener('click', () => openGallery(gallery));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openGallery(gallery);
+            }
+          });
+
+          galleriesGrid.appendChild(card);
+        });
+      }
+
+      /* ======================================================================
+         NIVEL 2: VISTA DETALLADA DE GALERÍA
+         ====================================================================== */
+      function showPortfolioView() {
+        currentGallery = null;
+        galleryView.classList.remove('active');
+        portfolioView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openGallery(gallery) {
+        currentGallery = gallery;
+        galleryTopCategory.textContent = gallery.category;
+        galleryViewCategory.textContent = gallery.category;
+        galleryViewTitle.textContent = gallery.title;
+        galleryViewCount.textContent =
+          gallery.photos.length === 1
+            ? '1 fotografía'
+            : `${gallery.photos.length} fotografías`;
+
+        galleryPhotosGrid.innerHTML = '';
+
+        if (gallery.photos.length === 0) {
+          galleryPhotosGrid.innerHTML =
+            '<div class="empty-state">Esta galería aún no tiene fotografías asignadas.</div>';
+        } else {
+          gallery.photos.forEach((photoPath, idx) => {
+            const figure = document.createElement('figure');
+            figure.className = 'photo-item';
+            figure.innerHTML = `<img src="${photoPath}" alt="${gallery.title} — Foto ${idx + 1}" loading="lazy" />`;
+
+            const imgEl = figure.querySelector('img');
+            attachImageFallback(imgEl, photoPath);
+
+            figure.addEventListener('click', () => openLightbox(idx));
+            galleryPhotosGrid.appendChild(figure);
+          });
+        }
+
+        portfolioView.classList.add('hidden');
+        galleryView.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      btnBackToPortfolio.addEventListener('click', showPortfolioView);
+      brandHome.addEventListener('click', () => {
+        activeCategory = 'Todas';
+        showPortfolioView();
+        renderFilters();
+        renderGalleries();
+      });
+
+      /* ======================================================================
+         NIVEL 3: VISOR LIGHTBOX A PANTALLA COMPLETA
+         ====================================================================== */
+      function openLightbox(index) {
+        if (!currentGallery || currentGallery.photos.length === 0) return;
+        currentPhotoIndex = index;
+        updateLightbox();
+        lightbox.classList.add('open');
+        document.body.classList.add('no-scroll');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      }
+
+      function updateLightbox() {
+        if (!currentGallery) return;
+        const photos = currentGallery.photos;
+        const path = photos[currentPhotoIndex];
+
+        lightboxImg.src = path;
+        lightboxImg.alt = `${currentGallery.title} — ${currentPhotoIndex + 1}`;
+        attachImageFallback(lightboxImg, path);
+
+        lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${photos.length}`;
+        lightboxCaption.textContent = `${currentGallery.category} · ${currentGallery.title}`;
+      }
+
+      function prevPhoto() {
+        if (!currentGallery) return;
+        const total = currentGallery.photos.length;
+        currentPhotoIndex = (currentPhotoIndex - 1 + total) % total;
+        updateLightbox();
+      }
+
+      function nextPhoto() {
+        if (!currentGallery) return;
+        const total = currentGallery.photos.length;
+        currentPhotoIndex = (currentPhotoIndex + 1) % total;
+        updateLightbox();
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', prevPhoto);
+      lightboxNext.addEventListener('click', nextPhoto);
+
+      lightboxStage.addEventListener('click', (e) => {
+        if (e.target === lightboxStage) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') prevPhoto();
+        if (e.key === 'ArrowRight') nextPhoto();
+      });
+
+      // Gestos táctiles (swipe) en móvil
+      let touchStartX = 0;
+      lightboxStage.addEventListener(
+        'touchstart',
+        (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        },
+        { passive: true }
+      );
+
+      lightboxStage.addEventListener(
+        'touchend',
+        (e) => {
+          const delta = e.changedTouches[0].screenX - touchStartX;
+          if (Math.abs(delta) > 45) {
+            if (delta > 0) prevPhoto();
+            else nextPhoto();
+          }
+        },
+        { passive: true }
+      );
+
+      /* ======================================================================
+         MODO ORGANIZADOR (SOLO LOCAL O ?organizar=1 SI NO ESTÁ PUBLICADO)
+         ====================================================================== */
+      const isLocalHost =
+        window.location.protocol === 'file:' ||
+        window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1';
+
+      const isOrganizerAllowed =
+        (!IS_PUBLISHED && isLocalHost) ||
+        window.location.search.includes('organizar=1');
+
+      // Mapa temporal: { "fotos/1000185754.jpg": "prenatal-duende" | "HIDDEN", ... }
+      let photoAssignments = {};
+      // Mapa temporal de portadas: { "prenatal-duende": "fotos/1000185754.jpg", ... }
+      let galleryCovers = {};
+
+      function buildAssignmentsFromData() {
+        photoAssignments = {};
+        galleryCovers = {};
+
+        ALL_54_PHOTOS.forEach((p) => {
+          photoAssignments[p] = 'HIDDEN';
+        });
+
+        portfolioData.galleries.forEach((g) => {
+          galleryCovers[g.id] = g.cover || null;
+          g.photos.forEach((p) => {
+            photoAssignments[p] = g.id;
+          });
+        });
+      }
+
+      function syncDataFromAssignments() {
+        portfolioData.galleries.forEach((g) => {
+          g.photos = [];
+        });
+
+        ALL_54_PHOTOS.forEach((p) => {
+          const targetId = photoAssignments[p];
+          if (targetId && targetId !== 'HIDDEN') {
+            const gallery = portfolioData.galleries.find((g) => g.id === targetId);
+            if (gallery) gallery.photos.push(p);
+          }
+        });
+
+        portfolioData.galleries.forEach((g) => {
+          const chosenCover = galleryCovers[g.id];
+          g.cover = chosenCover && g.photos.includes(chosenCover) ? chosenCover : null;
+        });
+
+        dataScriptEl.textContent = '\n' + JSON.stringify(portfolioData, null, 2) + '\n  ';
+      }
+
+      function populateOrgFilter() {
+        orgFilterSelect.innerHTML = '<option value="ALL">Ver las 54 fotos</option>';
+        portfolioData.galleries.forEach((g) => {
+          const opt = document.createElement('option');
+          opt.value = g.id;
+          opt.textContent = `${g.category} — ${g.title}`;
+          orgFilterSelect.appendChild(opt);
+        });
+        const hiddenOpt = document.createElement('option');
+        hiddenOpt.value = 'HIDDEN';
+        hiddenOpt.textContent = 'Ocultas / No mostrar';
+        orgFilterSelect.appendChild(hiddenOpt);
+      }
+
+      function renderOrganizerGrid() {
+        const filterVal = orgFilterSelect.value;
+        organizerGrid.innerHTML = '';
+
+        const list =
+          filterVal === 'ALL'
+            ? ALL_54_PHOTOS
+            : ALL_54_PHOTOS.filter((p) => photoAssignments[p] === filterVal);
+
+        orgStatusText.textContent = `Mostrando ${list.length} de ${ALL_54_PHOTOS.length} fotografías`;
+
+        list.forEach((photoPath) => {
+          const assignedGalleryId = photoAssignments[photoPath];
+          const isHidden = assignedGalleryId === 'HIDDEN';
+          const isCover = !isHidden && galleryCovers[assignedGalleryId] === photoPath;
+
+          const card = document.createElement('div');
+          card.className = 'org-card';
+
+          const optionsHtml =
+            portfolioData.galleries
+              .map((g) => {
+                const selected = assignedGalleryId === g.id ? 'selected' : '';
+                return `<option value="${g.id}" ${selected}>${g.category} — ${g.title}</option>`;
+              })
+              .join('') +
+            `<option value="HIDDEN" ${isHidden ? 'selected' : ''}>Ocultar / No mostrar</option>`;
+
+          card.innerHTML = `
+            <div class="org-thumb">
+              <img src="${photoPath}" alt="${photoPath}" loading="lazy" />
+            </div>
+            <div class="org-info">
+              <span class="org-filename">${photoPath.replace('fotos/', '')}</span>
+              <select class="org-select" aria-label="Galería para ${photoPath}">
+                ${optionsHtml}
+              </select>
+              <button type="button" class="btn-cover-toggle ${isCover ? 'is-cover' : ''}" ${isHidden ? 'disabled' : ''}>
+                ${isCover ? '★ Portada actual' : 'Usar como portada'}
+              </button>
+            </div>
+          `;
+
+          const imgEl = card.querySelector('img');
+          attachImageFallback(imgEl, photoPath);
+
+          const selectEl = card.querySelector('select');
+          selectEl.addEventListener('change', (e) => {
+            const prevId = photoAssignments[photoPath];
+            const nextId = e.target.value;
+            if (prevId && galleryCovers[prevId] === photoPath) {
+              galleryCovers[prevId] = null;
+            }
+            photoAssignments[photoPath] = nextId;
+            renderOrganizerGrid();
+          });
+
+          const coverBtn = card.querySelector('.btn-cover-toggle');
+          coverBtn.addEventListener('click', () => {
+            const targetId = photoAssignments[photoPath];
+            if (!targetId || targetId === 'HIDDEN') return;
+            galleryCovers[targetId] = galleryCovers[targetId] === photoPath ? null : photoPath;
+            renderOrganizerGrid();
+          });
+
+          organizerGrid.appendChild(card);
+        });
+      }
+
+      function openOrganizer() {
+        buildAssignmentsFromData();
+        populateOrgFilter();
+        renderOrganizerGrid();
+        organizerModal.classList.add('open');
+        document.body.classList.add('no-scroll');
+      }
+
+      function closeOrganizer() {
+        organizerModal.classList.remove('open');
+        document.body.classList.remove('no-scroll');
+      }
+
+      if (isOrganizerAllowed) {
+        organizerBar.classList.add('visible');
+      }
+
+      openOrganizerBtn.addEventListener('click', openOrganizer);
+      closeOrganizerBtn.addEventListener('click', closeOrganizer);
+      orgFilterSelect.addEventListener('change', renderOrganizerGrid);
+
+      saveDraftBtn.addEventListener('click', () => {
+        syncDataFromAssignments();
+        try {
+          localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(portfolioData));
+          orgStatusText.textContent = 'Borrador guardado en el navegador correctamente.';
+        } catch (err) {
+          orgStatusText.textContent = 'No se pudo guardar en el navegador. Usa "Descargar index.html definitivo".';
+        }
+      });
+
+      applyPreviewBtn.addEventListener('click', () => {
+        syncDataFromAssignments();
+        showPortfolioView();
+        renderFilters();
+        renderGalleries();
+        closeOrganizer();
+      });
+
+      downloadHtmlBtn.addEventListener('click', () => {
+        syncDataFromAssignments();
+
+        // Clonar el documento limpio para exportar
+        const clone = document.documentElement.cloneNode(true);
+
+        // Limpiar estados visuales temporales en el clon
+        const cloneBody = clone.querySelector('body');
+        if (cloneBody) cloneBody.classList.remove('no-scroll');
+
+        const cloneOrgBar = clone.querySelector('#organizerBar');
+        if (cloneOrgBar) cloneOrgBar.classList.remove('visible');
+
+        const cloneOrgModal = clone.querySelector('#organizerModal');
+        if (cloneOrgModal) cloneOrgModal.classList.remove('open');
+
+        const cloneLightbox = clone.querySelector('#lightbox');
+        if (cloneLightbox) cloneLightbox.classList.remove('open');
+
+        const cloneGalleryView = clone.querySelector('#galleryView');
+        if (cloneGalleryView) cloneGalleryView.classList.remove('active');
+
+        const clonePortfolioView = clone.querySelector('#portfolioView');
+        if (clonePortfolioView) clonePortfolioView.classList.remove('hidden');
+
+        // Limpiar contenedores dinámicos para que se generen frescos al abrir
+        const dynamicIds = ['filterBar', 'galleriesGrid', 'galleryPhotosGrid', 'organizerGrid'];
+        dynamicIds.forEach((id) => {
+          const el = clone.querySelector('#' + id);
+          if (el) el.innerHTML = '';
+        });
+
+        // Asegurar que el JSON actualizado esté dentro del clon
+        const cloneDataScript = clone.querySelector('#portfolio-data');
+        if (cloneDataScript) {
+          cloneDataScript.textContent = '\n' + JSON.stringify(portfolioData, null, 2) + '\n  ';
+        }
+
+        // Marcar IS_PUBLISHED = true en el archivo definitivo para ocultar el organizador en producción
+        const cloneAppScript = clone.querySelector('#app-script');
+        if (cloneAppScript) {
+          cloneAppScript.textContent = cloneAppScript.textContent.replace(
+            'const IS_PUBLISHED = false;',
+            'const IS_PUBLISHED = true;'
+          );
+        }
+
+        const finalHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        orgStatusText.textContent = '¡index.html definitivo descargado con IS_PUBLISHED = true! Súbelo junto a tu carpeta fotos/ a GitHub Pages.';
+      });
+
+      // Inicialización
+      renderFilters();
+      renderGalleries();
+    })();
+  </script>
+</body>
+</html>
